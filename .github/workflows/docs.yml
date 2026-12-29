@@ -5,20 +5,23 @@ on:
   #     - main
 name: docs
 
+permissions:
+  contents: write
+
 jobs:
   docs:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - name: panvimdoc
-        uses: kdheepak/panvimdoc@main
+        uses: kdheepak/panvimdoc@317c73edcd9b238b2d0c7edbfb5512ca9af79a13 # main
         with:
           vimdoc: my-template-docs
           version: "Neovim >= 0.8.0"
           demojify: true
           treesitter: true
       - name: Push changes
-        uses: stefanzweifel/git-auto-commit-action@v6
+        uses: stefanzweifel/git-auto-commit-action@778341af668090896ca464160c2def5d1d1a3eb0 # v6
         with:
           commit_message: "chore(ci): auto-generate vimdoc"
           commit_user_name: "github-actions[bot]"
